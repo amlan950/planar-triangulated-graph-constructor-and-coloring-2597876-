@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planar Triangulated Graph Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Command Panel -->
+        <div class="command-panel">
+            <div class="panel-header">
+                <h2>Graph Commands</h2>
+            </div>
+            
+            <div class="command-section">
+                <h3>Graph Operations</h3>
+                <button class="btn btn--primary" id="startBtn" title="Start basic graph (triangle V1-V2-V3)">
+                    <span class="key">S</span> Start
+                </button>
+                <button class="btn btn--secondary" id="randomAddBtn" title="Add random vertex to periphery">
+                    <span class="key">R</span> Random Add
+                </button>
+                <button class="btn btn--secondary" id="addVertexBtn" title="Manually add vertex to periphery">
+                    <span class="key">A</span> Add Vertex
+                </button>
+            </div>
+
+            <div class="command-section">
+                <h3>Navigation</h3>
+                <div class="go-to-vertex">
+                    <label class="form-label" for="vertexLimit">Go to vertex:</label>
+                    <div class="input-group">
+                        <input type="number" id="vertexLimit" class="form-control" min="1" max="10000" placeholder="m">
+                        <button class="btn btn--outline" id="goToVertexBtn" title="Show only vertices 1 to m">Go</button>
+                    </div>
+                </div>
+                <button class="btn btn--secondary" id="centerBtn" title="Center and resize graph">
+                    <span class="key">C</span> Center
+                </button>
+            </div>
+
+            <div class="command-section">
+                <h3>View Controls</h3>
+                <div class="zoom-controls">
+                    <button class="btn btn--outline" id="zoomInBtn" title="Zoom in">
+                        <span class="key">Z+</span> Zoom In
+                    </button>
+                    <button class="btn btn--outline" id="zoomOutBtn" title="Zoom out">
+                        <span class="key">Z-</span> Zoom Out
+                    </button>
+                </div>
+                <button class="btn btn--secondary" id="toggleDisplayBtn" title="Toggle between colors and indices">
+                    <span class="key">T</span> Toggle Display
+                </button>
+                <button class="btn btn--secondary" id="redrawBtn" title="Optimize graph layout">
+                    Redraw
+                </button>
+            </div>
+
+            <div class="command-section">
+                <h3>Graph Settings</h3>
+                <div class="setting-group">
+                    <label class="form-label" for="vertexSize">Vertex Size:</label>
+                    <input type="range" id="vertexSize" class="range-slider" min="4" max="20" value="8">
+                </div>
+                <div class="setting-group">
+                    <label class="form-label" for="colorPalette">Vertex Color:</label>
+                    <select id="colorPalette" class="form-control">
+                        <option value="1">Blue</option>
+                        <option value="2">Red</option>
+                        <option value="3">Green</option>
+                        <option value="4">Orange</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="status-section">
+                <h3>Graph Status</h3>
+                <div class="status-item">
+                    <span class="label">Vertices:</span>
+                    <span id="vertexCount">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Edges:</span>
+                    <span id="edgeCount">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Zoom:</span>
+                    <span id="zoomLevel">100%</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Mode:</span>
+                    <span id="currentMode">Ready</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Canvas Area -->
+        <div class="canvas-container">
+            <canvas id="graphCanvas" width="800" height="600"></canvas>
+            <div class="canvas-overlay">
+                <div id="tooltip" class="tooltip hidden"></div>
+                <div id="instructions" class="instructions">
+                    <p>Click 'S' to start with a basic triangle, then use 'A' or 'R' to add vertices.</p>
+                    <p>Use mouse to pan (drag) and zoom (wheel). Click vertices to select them.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for messages -->
+    <div id="messageModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Message</h3>
+                <button id="modalClose" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalOk" class="btn btn--primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
